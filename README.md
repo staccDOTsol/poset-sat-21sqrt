@@ -25,6 +25,7 @@ By placing the $r = n - (k^2 + 3)$ ($0 \le r \le 2k$) extra elements into **dist
 - `verify_18sqrt.cpp`: C++17 exhaustive verifier for $k = 3$, $r = 0..6$ ($n = 12..18$, exact 5-set 2-extra rule).
 - `verify_k4.cpp`: C++17 verifier for $k = 4$, $r = 0..8$ ($n = 19..27$) checking `N^+`-freeness and all targeted Case 2c / Case 3 boundary sets.
 - `test_unsat.cpp`: C++17 full $2^n$ saturation checker for $k = 3$, $r = 4..6$ (up to $2^{18} = 262{,}144$ subsets).
+- `PosetSatNPlus.lean`: standalone zero-Mathlib Lean `4.37.1` companion file (`import Init` only, zero `sorry`, zero `native_decide`) formally proving `blocks_intersect`, `cross_partition_not_sub`, `family_size_le_21k_add_8`, and `family_size_le_12k_add_8` (`4/4` strictly `[propext, Classical.choice, Quot.sound]`).
 - `SHA256SUMS.txt`: SHA-256 checksums for all tracked files.
 
 ## Reproducing the Verification
@@ -38,7 +39,8 @@ clang++ -O3 -std=c++17 test_unsat.cpp -o test_unsat && ./test_unsat
 ## Scope Notes
 
 - `PROOF_21SQRT.md` gives a complete human-readable proof for all $n \ge 12$ ($k \ge 3$, $0 \le r \le 2k$), relying on `arXiv:2612.44961v1` only for the standard $2\sqrt{n}$ UCTP lower bound and the unchanged Cases 2d / 3 base subcases.
-- The C++17 programs exhaustively verify $k = 3$, $r = 0..6$ ($n = 12..18$) and check `N^+`-freeness + boundary cases for $k = 4$, $r = 0..8$ ($n = 19..27$). Not yet formalized in Lean 4.
+- The C++17 programs exhaustively verify $k = 3$, $r = 0..6$ ($n = 12..18$) and check `N^+`-freeness + boundary cases for $k = 4$, $r = 0..8$ ($n = 19..27$).
+- `PosetSatNPlus.lean` defines `IsNPlus` and `IsNPlusFree` and formally proves grid-partition intersection, cross-partition incomparability, and the exact cardinality bounds `<= 21k + 8` (universal) and `<= 12k + 8` (`r <= k`, no 2-extra blocks); the full `N^+`-freeness and saturation proofs live in `PROOF_21SQRT.md`.
 
 ## License
 
