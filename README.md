@@ -1,3 +1,5 @@
+> Support independent math & formalization work (one-time or monthly): https://github.com/sponsors/staccDOTsol
+
 # poset-sat-21sqrt
 
 Improved explicit upper bound for the induced saturation number of the 5-point poset $\mathcal{N}^+$ (the camel):
