@@ -19,30 +19,29 @@ This work builds directly on Maria-Romina Ivan and Sean Jaffe, *The bounded-line
 - Theorem 1 (`special k`): for $n = k^2 + 3$ ($k \ge 3$), $2\sqrt{n} \le \operatorname{sat}^*(n, \mathcal{N}^+) \le 6\sqrt{n - 3} + 8$.
 - Theorem 2 (`main`): for all $n \ge 12$, $2\sqrt{n} \le \operatorname{sat}^*(n, \mathcal{N}^+) \le 300\sqrt{n - 3} + 8$.
 
-By placing the $r = n - (k^2 + 3)$ ($0 \le r \le 2k$) extra elements into **distinct** cells on the main and shifted diagonals (so every cell has size $1$ or $2$ and every column, row, and diagonal contains at most $2$ extras) and adding explicit 2-set (1-extra block) and 5-set (2-extra block) extensions to each $\mathcal{F}_p$, we eliminate the $6 \cdot 49 k = 294 k$ greedy blowup and improve Theorem 2 from $300\sqrt{n-3} + 8$ to **$21\sqrt{n-3} + 8$** (**14.29x** improvement for all $n \ge 12$; **25x** for odd $k$ with $0 \le r \le k$).
+By placing the $r = n - (k^2 + 3)$ ($0 \le r \le 2k$) extra elements into **distinct** cells on the main and shifted diagonals (so every cell has size $1$ or $2$ and every column, row, and diagonal contains at most $2$ extras) and adding explicit 2-set (1-extra block) and 5-set (2-extra block) extensions to each $\mathcal{F}_p$, we eliminate the $6 \cdot 49 k = 294 k$ greedy blowup and improve Theorem 2 from $300\sqrt{n-3} + 8$ to **$21\sqrt{n-3} + 8$** (leading coefficient $21$, or $12$ for odd $k$ with $0 \le r \le k$).
 
-## Contents
+## Verification
 
-- `PROOF_21SQRT.md`: complete explicit construction, exact even/odd-$k$ size accounting, cross-partition incomparability, `N^+`-freeness proof, and full general-$k$ saturation proof (Cases 1, 2a-2d, 3).
-- `verify_18sqrt.cpp`: C++17 exhaustive verifier for $k = 3$, $r = 0..6$ ($n = 12..18$, exact 5-set 2-extra rule).
-- `verify_k4.cpp`: C++17 verifier for $k = 4$, $r = 0..8$ ($n = 19..27$) checking `N^+`-freeness and all targeted Case 2c / Case 3 boundary sets.
-- `test_unsat.cpp`: C++17 full $2^n$ saturation checker for $k = 3$, $r = 4..6$ (up to $2^{18} = 262{,}144$ subsets).
-- `PosetSatNPlus.lean`: standalone zero-Mathlib Lean `4.37.1` companion file (`import Init` only, zero `sorry`, zero `native_decide`) formally proving `blocks_intersect`, `cross_partition_not_sub`, `family_size_le_21k_add_8`, and `family_size_le_12k_add_8` (`4/4` strictly `[propext, Classical.choice, Quot.sound]`).
-- `SHA256SUMS.txt`: SHA-256 checksums for all tracked files.
+**All 262,073 outside sets passed** for the 71-member family at $k=3$, $r=6$, $n=18$. Two separate searches verified this same family without greedy additions. The previous primary checker skipped saturation at this size.
 
-## Reproducing the Verification
+From the checkout root, with Python 3, Lean 4.37.1 via Elan, a C++17 `g++` and `shasum` available, run
 
 ```bash
-clang++ -O3 -std=c++17 verify_18sqrt.cpp -o verify_18sqrt && ./verify_18sqrt
-clang++ -O3 -std=c++17 verify_k4.cpp -o verify_k4 && ./verify_k4
-clang++ -O3 -std=c++17 test_unsat.cpp -o test_unsat && ./test_unsat
+python3 -I -B ci/verify.py
 ```
 
-## Scope Notes
+The gate builds in a temporary directory and checks every checkout file against `SHA256SUMS.txt` before and after the run, excluding Git metadata and the manifest itself. Keep local binaries and logs outside the checkout. The [reviewed contract](ci/contract.json) fixes each theorem’s exact axiom dependencies, all 71 final masks and every companion’s full output. A skipped case, incomplete count, failed witness or unexpected output fails verification.
 
-- `PROOF_21SQRT.md` gives a complete human-readable proof for all $n \ge 12$ ($k \ge 3$, $0 \le r \le 2k$), relying on `arXiv:2612.44961v1` only for the standard $2\sqrt{n}$ UCTP lower bound and the unchanged Cases 2d / 3 base subcases.
-- The C++17 programs exhaustively verify $k = 3$, $r = 0..6$ ($n = 12..18$) and check `N^+`-freeness + boundary cases for $k = 4$, $r = 0..8$ ($n = 19..27$).
-- `PosetSatNPlus.lean` defines `IsNPlus` and `IsNPlusFree` and formally proves grid-partition intersection, cross-partition incomparability, and the exact cardinality bounds `<= 21k + 8` (universal) and `<= 12k + 8` (`r <= k`, no 2-extra blocks); the full `N^+`-freeness and saturation proofs live in `PROOF_21SQRT.md`.
+| Evidence | Scope |
+|---|---|
+| [Mathematical proof](PROOF_21SQRT.md) | Construction, size, freeness and saturation for all $k\ge3$, $0\le r\le2k$. The lower bound comes from Ivan and Jaffe. |
+| [Lean](PosetSatNPlus.lean) and [statement checks](ci/StatementLocks.lean) | Grid intersection, cross-partition incomparability for arbitrary allowed extra predicates, and arithmetic bounds given the block counts. Lean defines the induced predicate. The link to the emitted family and the general freeness and saturation arguments are in the prose. |
+| [Primary checker](verify_18sqrt.cpp) | Freeness and all 519,866 outside sets for $k=3$, $r=0,\ldots,6$. |
+| [Second checker](test_unsat.cpp) | Freeness and a separate exhaustive search by labeled embeddings for $k=3$, $r=4,5,6$. |
+| [Larger grids](verify_k4.cpp) | Freeness for $k=3,4$. For $k=4$, 1,800 seeded and 454 boundary checks across $r=0,\ldots,8$. Saturation coverage is partial. |
+
+All three C++17 programs use [the same construction](family.hpp). See [the local verification report](P0_FIX_RESULT.md) for counts and provenance.
 
 ## License
 

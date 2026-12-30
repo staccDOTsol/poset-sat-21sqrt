@@ -1,135 +1,133 @@
-#include <algorithm>
-#include <cstdint>
+// Independent exhaustive check for k=3, r=4..6. Search for an induced
+// embedding of the five labeled points, without family-index bit masks.
+#include "family.hpp"
+
+#include <array>
 #include <iostream>
-#include <vector>
+#include <string>
+
 using namespace std;
 
-static inline bool is_sub(uint32_t a, uint32_t b) { return a != b && (a & b) == a; }
+namespace {
 
-static bool is_Nplus_free_big(const vector<uint32_t>& F) {
-    int m = (int)F.size();
-    vector<vector<uint8_t>> sub(m, vector<uint8_t>(m, 0));
-    for (int i = 0; i < m; i++)
-        for (int j = 0; j < m; j++)
-            if (is_sub(F[i], F[j])) sub[i][j] = 1;
-    for (int u = 0; u < m; u++) {
-        for (int v = 0; v < m; v++) {
-            if (u == v || sub[u][v] || sub[v][u]) continue;
-            vector<int> both, only_u;
-            for (int x = 0; x < m; x++) {
-                if (sub[x][u]) {
-                    if (sub[x][v]) both.push_back(x);
-                    else only_u.push_back(x);
-                }
-            }
-            if (both.empty() || only_u.size() < 2) continue;
-            for (size_t i = 0; i < only_u.size(); i++) {
-                int a = only_u[i];
-                for (size_t j = i + 1; j < only_u.size(); j++) {
-                    int b = only_u[j];
-                    if (sub[a][b] || sub[b][a]) continue;
-                    for (int c : both) {
-                        if (!sub[c][a] && !sub[a][c] && !sub[c][b] && !sub[b][c])
-                            return false;
-                    }
-                }
-            }
-        }
-    }
-    return true;
+enum Role { M1, M2, M3, U, V };
+
+bool edge(Role a, Role b) {
+    return (a <= M3 && b == U) || (a == M3 && b == V);
 }
 
-static vector<uint32_t> build_ordered(int k, int r, int& out_n) {
-    int M = k * k + r;
-    int n = M + 3;
-    out_n = n;
-    uint32_t fg = (1U << M) - 1U;
-    uint32_t fn = (1U << n) - 1U;
-    uint32_t w[3] = {1U << M, 1U << (M + 1), 1U << (M + 2)};
-    vector<pair<int, int>> extras;
-    for (int t = 0; t < r; t++) {
-        if (t < k) extras.push_back({t, t});
-        else extras.push_back({t - k, (t - k + 1) % k});
-    }
-    vector<vector<uint32_t>> cell_mask(k, vector<uint32_t>(k, 0));
-    for (int row = 0; row < k; row++)
-        for (int col = 0; col < k; col++)
-            cell_mask[row][col] = 1U << (row * k + col);
-    for (int t = 0; t < r; t++) {
-        auto [row, col] = extras[t];
-        cell_mask[row][col] |= (1U << (k * k + t));
-    }
-    vector<uint32_t> P[3];
-    P[0].assign(k, 0); P[1].assign(k, 0); P[2].assign(k, 0);
-    for (int row = 0; row < k; row++) {
-        for (int col = 0; col < k; col++) {
-            uint32_t cm = cell_mask[row][col];
-            P[0][col] |= cm; P[1][row] |= cm; P[2][(row + col) % k] |= cm;
-        }
-    }
-    vector<uint32_t> F;
-    F.push_back(0); F.push_back(fn);
-    for (int p = 0; p < 3; p++) {
-        uint32_t a = w[p], b = w[(p + 1) % 3];
-        for (int i = 0; i < k; i++) {
-            F.push_back(P[p][i] | a);
-            F.push_back((fg ^ P[p][i]) | a | b);
-        }
-        F.push_back(a | b); F.push_back(fg | a);
-        vector<vector<uint32_t>> blk_ex(k);
-        for (int t = 0; t < r; t++) {
-            auto [row, col] = extras[t];
-            int idx = (p == 0) ? col : (p == 1 ? row : (row + col) % k);
-            blk_ex[idx].push_back(1U << (k * k + t));
-        }
-        for (int i = 0; i < k; i++) {
-            uint32_t A = P[p][i];
-            uint32_t drop = 0, add = 0;
-            for (uint32_t ex : blk_ex[i]) {
-                drop |= ex; add |= ex;
-                F.push_back((A ^ drop) | a);
-                F.push_back(((fg ^ A) | add) | a | b);
-            }
-        }
-    }
-    sort(F.begin(), F.end());
-    F.erase(unique(F.begin(), F.end()), F.end());
-    return F;
+bool proper(uint32_t a, uint32_t b) {
+    return a != b && (a | b) == b;
 }
 
-int main() {
-    for (int r = 4; r <= 6; r++) {
-        int n;
-        auto F = build_ordered(3, r, n);
-        uint32_t total = 1U << n;
-        vector<uint8_t> inF(total, 0);
-        for (uint32_t x : F) inF[x] = 1;
-        vector<uint32_t> unsat;
-        for (uint32_t s = 0; s < total; s++) {
-            if (inF[s]) continue;
-            F.push_back(s);
-            if (is_Nplus_free_big(F)) unsat.push_back(s);
-            F.pop_back();
+// Each new point has an edge to an earlier point. This lets us enumerate
+// just its possible neighbors, testing both directions for every prior pair.
+using Plan = array<Role, 5>;
+constexpr Plan plans[] = {
+    {M1, U, M3, V, M2}, {M2, U, M3, V, M1}, {M3, U, V, M1, M2},
+    {U, M3, V, M1, M2}, {V, M3, U, M1, M2}
+};
+
+class Embedding {
+    vector<uint32_t> values;
+    const size_t m;
+    vector<vector<size_t>> above, below;
+    array<size_t, 5> assigned{};
+
+    // All neighbors of a fixed point must come from the original family.
+    void index(size_t i) {
+        above[i].clear();
+        below[i].clear();
+        for (size_t j = 0; j < m; ++j) {
+            if (proper(values[i], values[j])) above[i].push_back(j);
+            if (proper(values[j], values[i])) below[i].push_back(j);
         }
-        cout << "k=3, r=" << r << ", n=" << n << ": |F|=" << F.size() << ", unsat=" << unsat.size() << "\n";
-        // Greedily add from unsat to saturate
-        int added = 0;
-        for (uint32_t s : unsat) {
-            F.push_back(s);
-            if (is_Nplus_free_big(F)) added++;
-            else F.pop_back();
-        }
-        // Verify fully saturated
-        int rem = 0;
-        vector<uint8_t> inG(total, 0);
-        for (uint32_t x : F) inG[x] = 1;
-        for (uint32_t s = 0; s < total; s++) {
-            if (inG[s]) continue;
-            F.push_back(s);
-            if (is_Nplus_free_big(F)) rem++;
-            F.pop_back();
-        }
-        cout << "  after greedy: |F_sat|=" << F.size() << " (added=" << added << ", remaining unsat=" << rem << ")\n";
     }
-    return 0;
+
+    bool match(const Plan& plan, size_t depth) {
+        if (depth == plan.size()) return true;
+        const Role next = plan[depth];
+        for (size_t i = 0; i < depth; ++i) {
+            const Role prev = plan[i];
+            if (!edge(prev, next) && !edge(next, prev)) continue;
+            const auto& candidates = edge(prev, next) ? above[assigned[prev]]
+                                                      : below[assigned[prev]];
+            for (size_t j : candidates) {
+                const auto x = values[j];
+                const bool fits = all_of(plan.begin(), plan.begin() + depth, [&](Role other) {
+                    const auto y = values[assigned[other]];
+                    return x != y && proper(x, y) == edge(next, other)
+                                  && proper(y, x) == edge(other, next);
+                });
+                if (!fits) continue;
+                assigned[next] = j;
+                if (match(plan, depth + 1)) return true;
+            }
+            // One mandatory edge already gave every possible candidate.
+            return false;
+        }
+        throw logic_error("disconnected search order");
+    }
+
+public:
+    explicit Embedding(const vector<uint32_t>& F)
+        : values(F), m(F.size()), above(m + 1), below(m + 1) {
+        for (size_t i = 0; i < m; ++i) index(i);
+        for (size_t i = 0; i < m; ++i) {
+            assigned[U] = i;
+            if (match(plans[U], 1)) throw logic_error("base family contains N+");
+        }
+        values.resize(m + 1);
+    }
+
+    bool creates_Nplus(uint32_t x) {
+        values[m] = x;
+        index(m);
+        for (auto first : {U, V, M1, M2, M3}) {
+            assigned[first] = m;
+            if (match(plans[first], 1)) return true;
+        }
+        return false;
+    }
+};
+
+void verify(int r) {
+    constexpr uint32_t expected[] = {65483, 131010, 262073};
+    const auto family = poset::build_family(3, r);
+    const auto& F = family.sets;
+    const auto total = 1U << (12 + r);
+    if (family.n != 12 + r || F.size() != total - expected[r - 4])
+        throw logic_error("wrong family dimensions");
+    Embedding search(F);
+    uint32_t checked = 0;
+    for (uint32_t x = 0; x < total; ++x) {
+        if (binary_search(F.begin(), F.end(), x)) continue;
+        if (!search.creates_Nplus(x))
+            throw runtime_error("unsaturated mask " + to_string(x));
+        ++checked;
+    }
+    if (checked != expected[r - 4]) throw runtime_error("incomplete outside coverage");
+    cout << "k=3 r=" << r << " n=" << family.n << " size=" << F.size()
+         << " free=1 checked=" << checked << " unsat=0\n";
+}
+
+}  // namespace
+
+int main(int argc, char**) {
+    if (argc != 1) return 2;
+    int completed = 0;
+    for (int r = 4; r <= 6; ++r) {
+        try {
+            verify(r);
+            ++completed;
+        } catch (const exception& e) {
+            cerr << "k=3 r=" << r << ": " << e.what() << '\n';
+            return 1;
+        }
+    }
+    if (completed != 3) {
+        cerr << "incomplete case coverage\n";
+        return 1;
+    }
+    return cout.flush() ? 0 : 1;
 }

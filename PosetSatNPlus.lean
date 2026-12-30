@@ -1,20 +1,16 @@
 /-
   PosetSatNPlus.lean
-  Standalone zero-Mathlib Lean 4.37.1 formalization of the explicit
-  N^+-free family and size bound sat*(n, N^+) <= 21 * sqrt(n - 3) + 8
-  for all n >= 12 (improving Ivan & Jaffe arXiv:2612.44961v1 Theorem 2:
-  300 * sqrt(n - 3) + 8).
-
-  Proves unconditionally for ALL k >= 3 and ALL r <= 2 * k:
+  Standalone Lean 4.37.1 lemmas for the construction in PROOF_21SQRT.md.
+  Uses only Init. The results are:
     1. Grid-partition intersection (`blocks_intersect`): distinct partitions meet
        in a cell (row, col).
     2. Cross-partition incomparability (`cross_partition_not_sub`): no set in F_p
        is a subset of any set in F_q (p != q).
-    3. Exact cardinality accounting: `family_size_le_21k_add_8` (all odd/even k >= 3,
-       r <= 2*k) and `family_size_le_12k_add_8` (r <= k, no 2-extra blocks).
+    3. Arithmetic bounds on the size expressions with supplied block counts:
+       `family_size_le_21k_add_8` and `family_size_le_12k_add_8`.
 
   Note: `IsNPlus` and `IsNPlusFree` are defined here as the specification; the
-  full N^+-freeness and saturation proofs live in PROOF_21SQRT.md.
+  count of distinct sets, N^+-freeness and saturation are proved in the prose.
 
   Author: @staccoverflow
 -/
@@ -141,9 +137,7 @@ def inBlk {k r : Nat} (hk : k > 0) (p : Fin 3) (i : Fin k) : Elem k r -> Prop
   | .extra t      => let c := extraCell hk t; blkIdx p c.1 c.2 = i
   | .sp _         => False
 
-/-- Sets in F_p, parameterized cleanly so lower/upper extra sets are arbitrary
-    subsets S, T of the extra elements belonging to block (p, i), with the exact
-    1-extra / 2-extra chain constraint enforced via `ExtraOk`. -/
+/-- Grid elements exclude the three special elements. -/
 def isGrid {k r : Nat} : Elem k r -> Prop
   | .sp _ => False
   | _     => True
@@ -173,10 +167,8 @@ def fullGridSp {k r : Nat} (p : Fin 3) : FSet k r :=
 def emptySet {k r : Nat} : FSet k r := fun _ => False
 def fullSet  {k r : Nat} : FSet k r := fun _ => True
 
-/-- The family F_p includes base sets plus any extra sets whose dropped/added
-    subsets S, T lie in the allowed per-block family (empty for 0-extra,
-    {empty, {e}} for 1-extra, chain {empty, {e1}, {e1,e2}} for lower and
-    {empty, {e1}, {e2}, {e1,e2}} for upper in 2-extra blocks). -/
+/-- The construction uses prefix deletions and arbitrary upper additions on
+    block extras. The cross-partition result allows any two predicates here. -/
 inductive InFp {k r : Nat} (hk : k > 0) (p : Fin 3)
     (AllowLo : Fin k -> (Fin r -> Prop) -> Prop)
     (AllowUp : Fin k -> (Fin r -> Prop) -> Prop) : FSet k r -> Prop where
@@ -187,7 +179,7 @@ inductive InFp {k r : Nat} (hk : k > 0) (p : Fin 3)
   | pair : InFp hk p AllowLo AllowUp (pairSp p)
   | fullG : InFp hk p AllowLo AllowUp (fullGridSp p)
 
-/-- Lower sets of F_p always contain sp p and omit sp q for q != p. -/
+/-- Every member of F_p contains sp p. -/
 theorem inFp_has_sp {k r : Nat} (hk : k > 0) {p : Fin 3}
     {AL AU : Fin k -> (Fin r -> Prop) -> Prop} {A : FSet k r}
     (hA : InFp hk p AL AU A) : A (.sp p) := by

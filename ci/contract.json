@@ -1,0 +1,241 @@
+{
+  "proofs": {
+    "PosetSatNPlus.lean": {
+      "PosetSatNPlus.Elem.base.inj": [],
+      "PosetSatNPlus.Elem.base.injEq": [
+        "propext"
+      ],
+      "PosetSatNPlus.Elem.base.sizeOf_spec": [],
+      "PosetSatNPlus.Elem.extra.inj": [],
+      "PosetSatNPlus.Elem.extra.injEq": [
+        "propext"
+      ],
+      "PosetSatNPlus.Elem.extra.sizeOf_spec": [],
+      "PosetSatNPlus.Elem.sp.inj": [],
+      "PosetSatNPlus.Elem.sp.injEq": [
+        "propext"
+      ],
+      "PosetSatNPlus.Elem.sp.sizeOf_spec": [],
+      "PosetSatNPlus.blkIdx._proof_1": [],
+      "PosetSatNPlus.blkIdx.eq_1": [
+        "propext"
+      ],
+      "PosetSatNPlus.blkIdx.eq_2": [
+        "propext"
+      ],
+      "PosetSatNPlus.blkIdx.eq_3": [
+        "propext"
+      ],
+      "PosetSatNPlus.blocks_intersect": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PosetSatNPlus.blocks_intersect._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PosetSatNPlus.blocks_intersect._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PosetSatNPlus.blocks_intersect._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PosetSatNPlus.blocks_intersect._proof_1_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PosetSatNPlus.cross_partition_not_sub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PosetSatNPlus.extraCell._proof_1": [],
+      "PosetSatNPlus.extraCell._proof_2": [],
+      "PosetSatNPlus.family_size_le_12k_add_8": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PosetSatNPlus.family_size_le_12k_add_8._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PosetSatNPlus.family_size_le_21k_add_8": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PosetSatNPlus.family_size_le_21k_add_8._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PosetSatNPlus.fullGridSp.eq_1": [
+        "propext",
+        "Classical.choice"
+      ],
+      "PosetSatNPlus.fullGridSp.eq_2": [
+        "propext",
+        "Classical.choice"
+      ],
+      "PosetSatNPlus.fullGridSp.eq_def": [
+        "propext",
+        "Classical.choice"
+      ],
+      "PosetSatNPlus.inBlk.match_1.congr_eq_1": [],
+      "PosetSatNPlus.inBlk.match_1.congr_eq_2": [],
+      "PosetSatNPlus.inBlk.match_1.congr_eq_3": [],
+      "PosetSatNPlus.inFp_has_sp": [
+        "propext",
+        "Classical.choice"
+      ],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_1": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_10": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_11": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_12": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_13": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_2": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_3": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_4": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_5": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_6": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_7": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_8": [],
+      "PosetSatNPlus.instDecidableEqElem.decEq._proof_9": [],
+      "PosetSatNPlus.isGrid._sparseCasesOn_1.else_eq": [
+        "propext",
+        "Classical.choice"
+      ],
+      "PosetSatNPlus.isGrid.match_1.congr_eq_1": [
+        "propext",
+        "Classical.choice"
+      ],
+      "PosetSatNPlus.isGrid.match_1.congr_eq_2": [
+        "propext",
+        "Classical.choice"
+      ],
+      "PosetSatNPlus.lowerSet.eq_1": [
+        "propext"
+      ],
+      "PosetSatNPlus.lowerSet.eq_2": [
+        "propext"
+      ],
+      "PosetSatNPlus.lowerSet.eq_3": [
+        "propext"
+      ],
+      "PosetSatNPlus.next3._proof_1": [],
+      "PosetSatNPlus.next3._proof_2": [],
+      "PosetSatNPlus.next3._proof_3": [],
+      "PosetSatNPlus.next3.match_1.congr_eq_1": [
+        "propext"
+      ],
+      "PosetSatNPlus.next3.match_1.congr_eq_2": [
+        "propext"
+      ],
+      "PosetSatNPlus.next3.match_1.congr_eq_3": [
+        "propext"
+      ],
+      "PosetSatNPlus.next3_inj": [
+        "propext"
+      ],
+      "PosetSatNPlus.next3_ne": [
+        "propext"
+      ],
+      "PosetSatNPlus.pairSp.eq_1": [
+        "propext",
+        "Classical.choice"
+      ],
+      "PosetSatNPlus.pairSp.eq_2": [
+        "propext",
+        "Classical.choice"
+      ],
+      "PosetSatNPlus.pairSp.eq_def": [
+        "propext",
+        "Classical.choice"
+      ],
+      "PosetSatNPlus.third_sp_ne": [
+        "propext"
+      ],
+      "PosetSatNPlus.upperSet.eq_1": [
+        "propext"
+      ],
+      "PosetSatNPlus.upperSet.eq_2": [
+        "propext"
+      ],
+      "PosetSatNPlus.upperSet.eq_3": [
+        "propext"
+      ],
+      "_private.PosetSatNPlus.0.PosetSatNPlus.inBlk.match_1.eq_1": [],
+      "_private.PosetSatNPlus.0.PosetSatNPlus.inBlk.match_1.eq_2": [],
+      "_private.PosetSatNPlus.0.PosetSatNPlus.inBlk.match_1.eq_3": [],
+      "_private.PosetSatNPlus.0.PosetSatNPlus.isGrid.match_1.eq_1": [
+        "propext",
+        "Classical.choice"
+      ],
+      "_private.PosetSatNPlus.0.PosetSatNPlus.isGrid.match_1.eq_2": [
+        "propext",
+        "Classical.choice"
+      ],
+      "_private.PosetSatNPlus.0.PosetSatNPlus.next3.match_1.eq_1": [
+        "propext"
+      ],
+      "_private.PosetSatNPlus.0.PosetSatNPlus.next3.match_1.eq_2": [
+        "propext"
+      ],
+      "_private.PosetSatNPlus.0.PosetSatNPlus.next3.match_1.eq_3": [
+        "propext"
+      ]
+    },
+    "ci/StatementLocks.lean": {
+      "StatementLocks.generalSize": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "StatementLocks.induced": [],
+      "StatementLocks.intersection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "StatementLocks.noDoublesSize": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "StatementLocks.separation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "smoke": [
+    {
+      "source": "verify_18sqrt.cpp",
+      "args": [],
+      "stdout": "k=3 r=0 n=12 size=26 formula=26 free=1 checked=4070 unsat=0\nk=3 r=1 n=13 size=32 formula=32 free=1 checked=8160 unsat=0\nk=3 r=2 n=14 size=38 formula=38 free=1 checked=16346 unsat=0\nk=3 r=3 n=15 size=44 formula=44 free=1 checked=32724 unsat=0\nk=3 r=4 n=16 size=53 formula=53 free=1 checked=65483 unsat=0\nk=3 r=5 n=17 size=62 formula=62 free=1 checked=131010 unsat=0\nmasks 0 32841 32914 33060 37010 38034 41252 43300 49225 49737 65535 65543 65592 65984 69639 70151 73784 74808 82368 84416 98303 98304 114102 114614 120539 122587 125805 126829 128731 129901 130486 130779 130925 130998 131156 131233 131338 135434 137482 139425 139937 147540 148564 163839 163840 179115 180139 187742 188254 190197 192245 194293 195499 195934 196341 196446 196523 196608 210495 212543 220103 221127 224760 225272 226879 228295 228856 228927 229319 229368 262143\nk=3 r=6 n=18 size=71 formula=71 free=1 checked=262073 unsat=0\n",
+      "stderr": ""
+    },
+    {
+      "source": "test_unsat.cpp",
+      "args": [],
+      "stdout": "k=3 r=4 n=16 size=53 free=1 checked=65483 unsat=0\nk=3 r=5 n=17 size=62 free=1 checked=131010 unsat=0\nk=3 r=6 n=18 size=71 free=1 checked=262073 unsat=0\n",
+      "stderr": ""
+    },
+    {
+      "source": "verify_k4.cpp",
+      "args": [],
+      "stdout": "k=3 r=0 n=12 size=26 formula=26 free=1\nk=3 r=1 n=13 size=32 formula=32 free=1\nk=3 r=2 n=14 size=38 formula=38 free=1\nk=3 r=3 n=15 size=44 formula=44 free=1\nk=3 r=4 n=16 size=53 formula=53 free=1\nk=3 r=5 n=17 size=62 formula=62 free=1\nk=3 r=6 n=18 size=71 formula=71 free=1\nk=4 r=0 n=19 size=32 formula=32 free=1 draws=200 random_checked=200 patterns=0 case2c_checked=0 case3_checked=0 unsat=0\nk=4 r=1 n=20 size=38 formula=38 free=1 draws=200 random_checked=200 patterns=9 case2c_checked=3 case3_checked=3 unsat=0\nk=4 r=2 n=21 size=44 formula=44 free=1 draws=200 random_checked=200 patterns=18 case2c_checked=6 case3_checked=6 unsat=0\nk=4 r=3 n=22 size=51 formula=51 free=1 draws=200 random_checked=200 patterns=30 case2c_checked=13 case3_checked=12 unsat=0\nk=4 r=4 n=23 size=58 formula=58 free=1 draws=200 random_checked=200 patterns=42 case2c_checked=20 case3_checked=18 unsat=0\nk=4 r=5 n=24 size=66 formula=66 free=1 draws=200 random_checked=200 patterns=57 case2c_checked=31 case3_checked=27 unsat=0\nk=4 r=6 n=25 size=74 formula=74 free=1 draws=200 random_checked=200 patterns=72 case2c_checked=42 case3_checked=36 unsat=0\nk=4 r=7 n=26 size=83 formula=83 free=1 draws=200 random_checked=200 patterns=90 case2c_checked=57 case3_checked=48 unsat=0\nk=4 r=8 n=27 size=92 formula=92 free=1 draws=200 random_checked=200 patterns=108 case2c_checked=72 case3_checked=60 unsat=0\n",
+      "stderr": ""
+    }
+  ]
+}
